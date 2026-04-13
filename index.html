@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en" x-data="app()" x-init="init()" :class="darkMode ? 'dark' : ''">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nepal Odyssey 2026 — Discover the Roof of the World</title>
+<meta name="description" content="Premium Nepal travel experiences. Trek, explore, and discover the Himalayas with Nepal Odyssey 2026."/>
+<meta property="og:title" content="Nepal Odyssey 2026"/>
+<meta property="og:description" content="Premium Nepal travel experiences from Everest Base Camp to jungle safaris."/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --primary: #C0153D;
+    --primary-dark: #8B0F2B;
+    --primary-light: #e8194a;
+    --gold: #D4A853;
+    --cream: #FDF6EE;
+    --charcoal: #1C1C1E;
+    --slate: #3A3A3C;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); }
+  .dark body, body.dark { background: #111113; color: #F0EDE8; }
+  h1,h2,h3,.serif { font-family: 'Playfair Display', serif; }
+
+  /* Dark mode */
+  .dark .bg-cream { background: #111113 !important; }
+  .dark .bg-white { background: #1C1C1E !important; }
+  .dark .text-charcoal { color: #F0EDE8 !important; }
+  .dark .border-stone-200 { border-color: #3A3A3C !important; }
+  .dark .bg-stone-50 { background: #1C1C1E !important; }
+  .dark .bg-stone-100 { background: #222224 !important; }
+  .dark .text-stone-600 { color: #A0A0A5 !important; }
+  .dark .text-stone-500 { color: #88888D !important; }
+  .dark .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important; }
+
+  /* Custom */
+  .btn-primary { background: var(--primary); color: white; padding: 12px 28px; border-radius: 4px; font-weight: 600; letter-spacing: 0.02em; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(192,21,61,0.3); }
+  .btn-outline { border: 2px solid var(--primary); color: var(--primary); padding: 10px 24px; border-radius: 4px; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-outline:hover { background: var(--primary); color: white; }
+  .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.3s; }
+  .dark .card { background: #1C1C1E; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.12); transform: translateY(-3px); }
+  .tag { background: rgba(192,21,61,0.1); color: var(--primary); padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+  .dark .tag { background: rgba(192,21,61,0.2); }
+  .hero-gradient { background: linear-gradient(135deg, #0B0B0D 0%, #1a0508 40%, #2d0810 100%); }
+  .mountain-divider { width: 100%; height: 60px; background: var(--cream); clip-path: polygon(0 100%, 25% 0, 50% 60%, 75% 10%, 100% 100%); }
+  .dark .mountain-divider { background: #111113; }
+  .rating-star { color: var(--gold); }
+  .safety-safe { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .safety-moderate { background: #fef9c3; color: #854d0e; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .safety-caution { background: #fee2e2; color: #991b1b; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .dark .safety-safe { background: #14532d; color: #86efac; }
+  .dark .safety-moderate { background: #713f12; color: #fde047; }
+  .dark .safety-caution { background: #7f1d1d; color: #fca5a5; }
+  .step-active { background: var(--primary); color: white; }
+  .step-done { background: var(--primary-dark); color: white; }
+  .step-inactive { background: #e5e7eb; color: #6b7280; }
+  .dark .step-inactive { background: #374151; color: #9ca3af; }
+  input, select, textarea { border: 1.5px solid #d1d5db; border-radius: 6px; padding: 10px 14px; width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px; transition: border-color 0.2s; outline: none; background: white; color: var(--charcoal); }
+  .dark input, .dark select, .dark textarea { background: #2a2a2c; border-color: #4a4a4c; color: #F0EDE8; }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+  .toast { position: fixed; top: 20px; right: 20px; z-index: 9999; padding: 14px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); animation: slideIn 0.3s ease; }
+  @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  .nav-link { font-weight: 500; color: #6b7280; transition: color 0.2s; cursor: pointer; }
+  .nav-link:hover { color: var(--primary); }
+  .dark .nav-link { color: #9ca3af; }
+  .dark .nav-link:hover { color: var(--primary-light); }
+  .admin-sidebar { background: var(--charcoal); min-height: 100vh; width: 240px; }
+  .admin-nav-item { padding: 10px 16px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #9ca3af; transition: all 0.2s; }
+  .admin-nav-item:hover, .admin-nav-item.active { background: rgba(192,21,61,0.2); color: white; }
+  .status-pending { background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .status-confirmed { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .status-completed { background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .status-cancelled { background: #fee2e2; color: #991b1b; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .timeline-line { position: relative; padding-left: 32px; }
+  .timeline-line::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--primary), var(--gold)); }
+  .timeline-dot { position: absolute; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); border: 3px solid white; box-shadow: 0 0 0 2px var(--primary); }
+  .dark .timeline-dot { border-color: #1C1C1E; }
+  .price-toggle { display: flex; background: #f3f4f6; border-radius: 30px; padding: 4px; }
+  .dark .price-toggle { background: #2a2a2c; }
+  .price-tab { padding: 6px 18px; border-radius: 26px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+  .price-tab.active { background: var(--primary); color: white; }
+  .price-tab:not(.active) { color: #6b7280; }
+  .dark .price-tab:not(.active) { color: #9ca3af; }
+  img { object-fit: cover; }
+  .fade-in { animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+  .dark ::-webkit-scrollbar-thumb { background: #4a4a4c; }
+  .filter-chip { padding: 6px 14px; border-radius: 20px; border: 1.5px solid #d1d5db; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; color: #6b7280; background: white; }
+  .dark .filter-chip { border-color: #4a4a4c; background: #2a2a2c; color: #9ca3af; }
+  .filter-chip.active, .filter-chip:hover { border-color: var(--primary); color: var(--primary); background: rgba(192,21,61,0.06); }
+  .stat-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .dark .stat-card { background: #1C1C1E; }
+  @media (max-width: 768px) {
+    .admin-sidebar { width: 100%; min-height: auto; }
+  }
+</style>
+</head>
+<body class="min-h-screen transition-colors duration-300">
+
+<!-- TOAST NOTIFICATIONS -->
+<template x-for="toast in toasts" :key="toast.id">
+  <div class="toast" :class="toast.type === 'success' ? 'bg-green-600 text-white' : toast.type === 'error' ? 'bg-red-600 text-white' : 'bg-blue-600 text-white'" x-text="toast.msg"></div>
+</template>
+
+<!-- ==================== MAIN NAV ==================== -->
+<nav class="bg-white dark:bg-gray-900 border-b border-stone-100 dark:border-gray-800 sticky top-0 z-50 shadow-sm" x-show="currentView !== 'admin'">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3 cursor-pointer" @click="currentView='home'; scrollTop()">
+      <div style="background:var(--primary);" class="w-8 h-8 rounded flex items-center justify-center">
+        <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M12 2L2 19h20L12 2z"/></svg>
+      </div>
+      <span class="serif font-bold text-xl" style="color:var(--primary)">Nepal Odyssey</span>
+      <span class="text-xs text-stone-400 font-medium hidden sm:block">2026</span>
+    </div>
+    <div class="hidden md:flex items-center gap-6">
+      <span class="nav-link" @click="currentView='home'; scrollTop()">Home</span>
+      <span class="nav-link" @click="currentView='destinations'; scrollTop()">Destinations</span>
+      <span class="nav-link" @click="currentView='packages'; scrollTop()">Packages</span>
+      <span class="nav-link" @click="currentView='booking'; scrollTop(); bookingStep=1;">Book Now</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <button @click="darkMode=!darkMode; saveDarkMode()" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-gray-800 transition-colors" title="Toggle dark mode">
+        <svg x-show="!darkMode" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg x-show="darkMode" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+      </button>
+      <div class="price-toggle">
+        <span class="price-tab" :class="currency==='NPR' ? 'active' : ''" @click="currency='NPR'">NPR</span>
+        <span class="price-tab" :class="currency==='USD' ? 'active' : ''" @click="currency='USD'">USD</span>
+      </div>
+      <button class="btn-primary text-sm py-2 px-4 hidden sm:flex" @click="currentView='booking'; scrollTop(); bookingStep=1;">
+        Book Now
+      </button>
+      <button class="md:hidden p-2" @click="mobileMenuOpen=!mobileMenuOpen">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div x-show="mobileMenuOpen" x-transition class="md:hidden bg-white dark:bg-gray-900 border-t border-stone-100 dark:border-gray-800 px-4 py-3 flex flex-col gap-3">
+    <span class="nav-link py-1" @click="currentView='home'; mobileMenuOpen=false; scrollTop()">Home</span>
+    <span class="nav-link py-1" @click="currentView='destinations'; mobileMenuOpen=false; scrollTop()">Destinations</span>
+    <span class="nav-link py-1" @click="currentView='packages'; mobileMenuOpen=false; scrollTop()">Packages</span>
+    <span class="nav-link py-1" @click="currentView='booking'; mobileMenuOpen=false; scrollTop()">Book Now</span>
+  </div>
+</nav>
+
+<!-- ==================== HOME VIEW ==================== -->
+<div x-show="currentView==='home'" class="fade-in">
+  <!-- HERO -->
+  <section class="hero-gradient text-white relative overflow-hidden" style="min-height:90vh; display:flex; align-items:center;">
+    <div class="absolute inset-0 opacity-20" style="background-image:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600&q=80'); background-size:cover; background-position:center;"></div>
+    <div class="absolute inset-0" style="background:linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 100%);"></div>
+    <div class="relative max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="tag mb-4 inline-block" style="background:rgba(212,168,83,0.2);color:var(--gold);">✦ NEPAL ODYSSEY 2026</div>
+        <h1 class="serif text-5xl md:text-7xl font-black mb-6 leading-tight">Where Earth<br/>Meets Sky</h1>
+        <p class="text-lg text-stone-300 mb-8 max-w-md leading-relaxed">Embark on transformative journeys through ancient kingdoms, sacred valleys, and the world's highest peaks. Curated experiences for the modern adventurer.</p>
+        <div class="flex flex-wrap gap-4">
+          <button class="btn-primary text-base" @click="currentView='destinations'; scrollTop()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Explore Destinations
+          </button>
+          <button class="btn-outline text-base" style="border-color:rgba(255,255,255,0.4);color:white;" @click="currentView='booking'; scrollTop()">Plan My Trip</button>
+        </div>
+        <div class="mt-10 flex gap-8">
+          <div><div class="text-3xl font-black" style="color:var(--gold)">50+</div><div class="text-sm text-stone-400">Destinations</div></div>
+          <div><div class="text-3xl font-black" style="color:var(--gold)">8,000+</div><div class="text-sm text-stone-400">Happy Travelers</div></div>
+          <div><div class="text-3xl font-black" style="color:var(--gold)">4.9★</div><div class="text-sm text-stone-400">Average Rating</div></div>
+        </div>
+      </div>
+      <div class="hidden md:block relative">
+        <div class="grid grid-cols-2 gap-3">
+          <img src="https://images.unsplash.com/photo-1510797215324-95aa89f43c33?w=400&q=80" class="rounded-lg h-48 w-full" alt="Everest" loading="lazy"/>
+          <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400&q=80" class="rounded-lg h-48 w-full mt-8" alt="Kathmandu" loading="lazy"/>
+          <img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=400&q=80" class="rounded-lg h-32 w-full" alt="Trek" loading="lazy"/>
+          <img src="https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=400&q=80" class="rounded-lg h-32 w-full mt-4" alt="Nepal" loading="lazy"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DESTINATIONS -->
+  <section class="py-20 max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <div class="tag mb-3 inline-block">FEATURED EXPERIENCES</div>
+      <h2 class="serif text-4xl font-bold mb-3">Top Destinations</h2>
+      <p class="text-stone-500 dark:text-stone-400 max-w-md mx-auto">Hand-picked journeys across Nepal's most breathtaking landscapes and cultural heritage sites.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <template x-for="dest in destinations.slice(0,6)" :key="dest.id">
+        <div class="card cursor-pointer" @click="openDestination(dest)">
+          <div class="relative h-52 overflow-hidden">
+            <img :src="dest.image" :alt="dest.name" class="w-full h-full transition-transform duration-500 hover:scale-110" loading="lazy"/>
+            <div class="absolute top-3 left-3 flex gap-2">
+              <span class="tag text-xs" style="background:rgba(0,0,0,0.5);color:white;" x-text="dest.region"></span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span :class="'safety-'+dest.safetyLevel.toLowerCase().replace(' ','')" x-text="dest.safetyLevel"></span>
+            </div>
+            <button class="absolute bottom-3 right-3 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/40 transition-colors" @click.stop="toggleFavorite(dest.id)" :style="favorites.includes(dest.id) ? 'color:var(--primary)' : 'color:white'">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="serif font-bold text-lg mb-1" x-text="dest.name"></h3>
+            <p class="text-stone-500 dark:text-stone-400 text-sm mb-3 line-clamp-2" x-text="dest.description"></p>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-stone-400 mb-1">From</div>
+                <div class="font-bold text-lg" style="color:var(--primary)" x-text="formatPrice(dest)"></div>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="rating-star text-sm">★</span>
+                <span class="font-semibold text-sm" x-text="dest.rating"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    <div class="text-center mt-10">
+      <button class="btn-outline" @click="currentView='destinations'; scrollTop()">View All 50 Destinations →</button>
+    </div>
+  </section>
+
+  <!-- TRUST INDICATORS -->
+  <section class="py-16" style="background:var(--primary);">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8 text-white text-center">
+      <div><div class="text-4xl font-black mb-2">14+</div><div class="opacity-80">Years Experience</div></div>
+      <div><div class="text-4xl font-black mb-2">50+</div><div class="opacity-80">Unique Destinations</div></div>
+      <div><div class="text-4xl font-black mb-2">8,200+</div><div class="opacity-80">Happy Travelers</div></div>
+      <div><div class="text-4xl font-black mb-2">100%</div><div class="opacity-80">Safety Record</div></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="py-20 max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <div class="tag mb-3 inline-block">TESTIMONIALS</div>
+      <h2 class="serif text-4xl font-bold">What Travelers Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <template x-for="r in reviews" :key="r.name">
+        <div class="card p-6">
+          <div class="flex gap-1 mb-3">
+            <template x-for="i in 5"><span class="rating-star">★</span></template>
+          </div>
+          <p class="text-stone-600 dark:text-stone-400 mb-4 italic" x-text='"' + r.text + '"'></p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--primary)" x-text="r.name[0]"></div>
+            <div><div class="font-semibold text-sm" x-text="r.name"></div><div class="text-xs text-stone-400" x-text="r.country"></div></div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-20 text-center" style="background:linear-gradient(135deg,#1C1C1E,#3A3A3C);">
+    <div class="max-w-2xl mx-auto px-4">
+      <h2 class="serif text-4xl font-bold text-white mb-4">Ready for Your Nepal Adventure?</h2>
+      <p class="text-stone-400 mb-8">Book now and receive a complimentary pre-trip consultation with our expert guides.</p>
+      <button class="btn-primary text-lg py-4 px-10" @click="currentView='booking'; scrollTop()">Start Booking →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-gray-900 border-t border-stone-100 dark:border-gray-800 py-10 px-4 text-center text-stone-500 dark:text-stone-400 text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="serif font-bold text-xl" style="color:var(--primary)">Nepal Odyssey 2026</div>
+      <div>© 2026 Nepal Odyssey. All rights reserved. | <span class="cursor-pointer hover:text-red-600" @click="currentView='admin-login'; scrollTop()">Admin</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== DESTINATIONS VIEW ==================== -->
+<div x-show="currentView==='destinations'" class="fade-in max-w-7xl mx-auto px-4 py-10">
+  <div class="mb-8">
+    <h1 class="serif text-4xl font-bold mb-2">All Destinations</h1>
+    <p class="text-stone-500 dark:text-stone-400">Discover <strong x-text="filteredDestinations.length"></strong> amazing places across Nepal</p>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="bg-white dark:bg-gray-900 rounded-xl p-5 shadow-sm mb-8 space-y-4">
+    <div class="grid md:grid-cols-3 gap-4">
+      <input type="text" placeholder="🔍  Search destinations..." x-model="search" class="col-span-1 md:col-span-2"/>
+      <select x-model="sortBy">
+        <option value="">Sort by...</option>
+        <option value="rating">Top Rated</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="name">Name A-Z</option>
+      </select>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span class="filter-chip" :class="selectedRegion==='' ? 'active' : ''" @click="selectedRegion=''">All Regions</span>
+      <template x-for="r in regions" :key="r">
+        <span class="filter-chip" :class="selectedRegion===r ? 'active' : ''" @click="selectedRegion=r" x-text="r"></span>
+      </template>
+    </div>
+    <div class="flex flex-wrap gap-2 items-center">
+      <span class="text-sm text-stone-500 dark:text-stone-400 mr-1">Safety:</span>
+      <span class="filter-chip" :class="selectedSafety==='' ? 'active' : ''" @click="selectedSafety=''">All</span>
+      <span class="filter-chip" :class="selectedSafety==='Safe' ? 'active' : ''" @click="selectedSafety='Safe'">Safe</span>
+      <span class="filter-chip" :class="selectedSafety==='Moderate' ? 'active' : ''" @click="selectedSafety='Moderate'">Moderate</span>
+      <span class="filter-chip" :class="selectedSafety==='Caution' ? 'active' : ''" @click="selectedSafety='Caution'">Caution</span>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div x-show="filteredDestinations.length===0" class="text-center py-20">
+    <div class="text-6xl mb-4">🏔️</div>
+    <h3 class="serif text-2xl font-bold mb-2">No destinations found</h3>
+    <p class="text-stone-500 dark:text-stone-400 mb-6">Try adjusting your search or filters</p>
+    <button class="btn-outline" @click="search=''; selectedRegion=''; selectedSafety=''; sortBy=''">Clear Filters</button>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+    <template x-for="dest in filteredDestinations" :key="dest.id">
+      <div class="card cursor-pointer" @click="openDestination(dest)">
+        <div class="relative h-44 overflow-hidden">
+          <img :src="dest.image" :alt="dest.name" class="w-full h-full transition-transform duration-500 hover:scale-110" loading="lazy"/>
+          <div class="absolute top-2 left-2"><span class="tag text-xs" style="background:rgba(0,0,0,0.5);color:white;" x-text="dest.region"></span></div>
+          <div class="absolute top-2 right-2"><span :class="'safety-'+dest.safetyLevel.toLowerCase()" x-text="dest.safetyLevel"></span></div>
+          <button class="absolute bottom-2 right-2 p-1.5 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/40 transition-colors" @click.stop="toggleFavorite(dest.id)" :style="favorites.includes(dest.id) ? 'color:var(--primary)' : 'color:white'">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+          </button>
+        </div>
+        <div class="p-4">
+          <h3 class="serif font-bold mb-1 text-base" x-text="dest.name"></h3>
+          <p class="text-stone-500 dark:text-stone-400 text-xs mb-3 line-clamp-2" x-text="dest.description"></p>
+          <div class="flex items-center justify-between">
+            <div class="font-bold" style="color:var(--primary);font-size:15px" x-text="formatPrice(dest)"></div>
+            <div class="flex items-center gap-1 text-xs"><span class="rating-star">★</span><span x-text="dest.rating"></span></div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</div>
+
+<!-- ==================== DESTINATION DETAIL VIEW ==================== -->
+<div x-show="currentView==='detail' && selectedDest" class="fade-in">
+  <div x-show="selectedDest" class="max-w-5xl mx-auto px-4 py-8">
+    <button class="flex items-center gap-2 text-stone-500 hover:text-red-600 mb-6 transition-colors" @click="currentView=prevView||'destinations'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </button>
+    <template x-if="selectedDest">
+      <div>
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <img :src="selectedDest.image" :alt="selectedDest.name" class="w-full h-72 md:h-96 rounded-xl object-cover"/>
+          </div>
+          <div>
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <span class="tag mb-2 inline-block" x-text="selectedDest.region"></span>
+                <h1 class="serif text-4xl font-bold" x-text="selectedDest.name"></h1>
+              </div>
+              <span :class="'safety-'+selectedDest.safetyLevel.toLowerCase()" x-text="selectedDest.safetyLevel" class="mt-1"></span>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <template x-for="i in Math.round(selectedDest.rating)"><span class="rating-star">★</span></template>
+              <span class="text-stone-500 text-sm" x-text="'('+selectedDest.rating+'/5)'"></span>
+            </div>
+            <p class="text-stone-600 dark:text-stone-400 leading-relaxed mb-6" x-text="selectedDest.description"></p>
+            <div class="mb-6">
+              <h3 class="font-semibold mb-3">Highlights</h3>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="h in selectedDest.highlights" :key="h">
+                  <span class="tag" x-text="h"></span>
+                </template>
+              </div>
+            </div>
+            <div class="bg-stone-50 dark:bg-gray-800 rounded-xl p-5">
+              <div class="text-xs text-stone-500 dark:text-stone-400 mb-1">Starting From</div>
+              <div class="text-3xl font-black" style="color:var(--primary)" x-text="formatPrice(selectedDest)"></div>
+              <button class="btn-primary w-full mt-4" @click="selectPackageFromDest(selectedDest); currentView='booking'; scrollTop()">Book This Destination</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Packages -->
+        <div class="mb-10">
+          <h2 class="serif text-2xl font-bold mb-5">Available Packages</h2>
+          <div class="grid md:grid-cols-2 gap-5">
+            <template x-for="pkg in getPackagesForDest(selectedDest.id)" :key="pkg.id">
+              <div class="card p-5">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <h3 class="font-bold" x-text="pkg.name"></h3>
+                    <div class="text-sm text-stone-500 dark:text-stone-400" x-text="pkg.duration+' Days'"></div>
+                  </div>
+                  <div class="font-bold text-lg" style="color:var(--primary)" x-text="currency==='NPR' ? 'NPR '+pkg.priceDomestic.toLocaleString() : '$'+pkg.priceInternational"></div>
+                </div>
+                <div class="space-y-2 mb-4 timeline-line">
+                  <template x-for="(day, i) in pkg.itinerary.slice(0,3)" :key="i">
+                    <div class="relative pl-3 py-1" style="position:relative">
+                      <div class="timeline-dot" :style="'top:'+(i*44+8)+'px'"></div>
+                      <div class="font-medium text-sm" x-text="'Day '+(i+1)+': '+day.title"></div>
+                      <div class="text-xs text-stone-500 dark:text-stone-400" x-text="day.desc"></div>
+                    </div>
+                  </template>
+                  <div x-show="pkg.itinerary.length > 3" class="text-xs text-stone-400 pl-3 italic" x-text="'+ '+(pkg.itinerary.length-3)+' more days...'"></div>
+                </div>
+                <button class="btn-primary w-full text-sm py-2" @click="selectedPackage=pkg; currentView='booking'; bookingStep=2; scrollTop()">Select Package</button>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</div>
+
+<!-- ==================== PACKAGES VIEW ==================== -->
+<div x-show="currentView==='packages'" class="fade-in max-w-7xl mx-auto px-4 py-10">
+  <div class="mb-8">
+    <h1 class="serif text-4xl font-bold mb-2">Travel Packages</h1>
+    <p class="text-stone-500 dark:text-stone-400">Curated multi-day packages for every type of traveler</p>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <template x-for="pkg in packages" :key="pkg.id">
+      <div class="card p-6">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <h3 class="serif font-bold text-xl mb-1" x-text="pkg.name"></h3>
+            <div class="flex items-center gap-3">
+              <span class="tag text-xs" x-text="pkg.duration+' Days'"></span>
+              <span class="text-sm text-stone-500 dark:text-stone-400" x-text="getDestName(pkg.destinationId)"></span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-stone-400">From</div>
+            <div class="font-bold text-xl" style="color:var(--primary)" x-text="currency==='NPR' ? 'NPR '+pkg.priceDomestic.toLocaleString() : '$'+pkg.priceInternational"></div>
+          </div>
+        </div>
+        <div class="border-t border-stone-100 dark:border-gray-700 pt-4 mb-4">
+          <h4 class="font-semibold text-sm mb-3">Itinerary Preview</h4>
+          <div class="space-y-2">
+            <template x-for="(day, i) in pkg.itinerary.slice(0,4)" :key="i">
+              <div class="flex gap-3 text-sm">
+                <div class="w-14 text-xs font-bold text-stone-400 shrink-0" x-text="'Day '+(i+1)"></div>
+                <div class="text-stone-600 dark:text-stone-400" x-text="day.title"></div>
+              </div>
+            </template>
+            <div x-show="pkg.itinerary.length > 4" class="text-xs text-stone-400 italic" x-text="'+ '+(pkg.itinerary.length-4)+' more days'"></div>
+          </div>
+        </div>
+        <button class="btn-primary w-full text-sm py-2.5" @click="selectedPackage=pkg; currentView='booking'; bookingStep=2; scrollTop()">Book This Package</button>
+      </div>
+    </template>
+  </div>
+</div>
+
+<!-- ==================== BOOKING VIEW ==================== -->
+<div x-show="currentView==='booking'" class="fade-in max-w-3xl mx-auto px-4 py-10">
+  <div class="mb-8 text-center">
+    <h1 class="serif text-4xl font-bold mb-2">Book Your Journey</h1>
+    <p class="text-stone-500 dark:text-stone-400">Complete the form below to reserve your Nepal adventure</p>
+  </div>
+
+  <!-- Steps -->
+  <div class="flex items-center justify-center gap-2 mb-10">
+    <template x-for="(s, i) in bookingSteps" :key="i">
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" :class="bookingStep > i+1 ? 'step-done' : bookingStep === i+1 ? 'step-active' : 'step-inactive'" x-text="bookingStep > i+1 ? '✓' : i+1"></div>
+          <span class="text-sm font-medium hidden sm:block" :class="bookingStep === i+1 ? 'text-red-700 dark:text-red-400' : 'text-stone-400'" x-text="s"></span>
+        </div>
+        <div x-show="i < bookingSteps.length-1" class="w-8 h-px bg-stone-300 dark:bg-gray-600 mx-1"></div>
+      </div>
+    </template>
+  </div>
+
+  <!-- Step 1: Package Selection -->
+  <div x-show="bookingStep===1" class="fade-in">
+    <h2 class="serif text-2xl font-bold mb-5">Choose a Package</h2>
+    <div class="grid gap-4">
+      <template x-for="pkg in packages" :key="pkg.id">
+        <div class="card p-5 cursor-pointer border-2 transition-all" :class="selectedPackage && selectedPackage.id===pkg.id ? 'border-red-600' : 'border-transparent'" @click="selectedPackage=pkg">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold" x-text="pkg.name"></h3>
+              <div class="text-sm text-stone-500 dark:text-stone-400" x-text="pkg.duration+' Days · '+getDestName(pkg.destinationId)"></div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="font-bold text-lg" style="color:var(--primary)" x-text="currency==='NPR' ? 'NPR '+pkg.priceDomestic.toLocaleString() : '$'+pkg.priceInternational"></div>
+              <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedPackage && selectedPackage.id===pkg.id ? 'bg-red-600 border-red-600' : 'border-stone-300 dark:border-gray-600'">
+                <svg x-show="selectedPackage && selectedPackage.id===pkg.id" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    <div class="mt-6 flex justify-end">
+      <button class="btn-primary" @click="nextStep()" :disabled="!selectedPackage" :class="!selectedPackage ? 'opacity-50 cursor-not-allowed' : ''">Next: Personal Details →</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Personal Details -->
+  <div x-show="bookingStep===2" class="fade-in">
+    <h2 class="serif text-2xl font-bold mb-5">Personal Details</h2>
+    <div class="card p-6 space-y-4">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Full Name *</label>
+          <input type="text" placeholder="John Doe" x-model="booking.fullName" :class="errors.fullName ? 'border-red-500' : ''"/>
+          <div x-show="errors.fullName" class="text-red-500 text-xs mt-1" x-text="errors.fullName"></div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Email *</label>
+          <input type="email" placeholder="john@email.com" x-model="booking.email" :class="errors.email ? 'border-red-500' : ''"/>
+          <div x-show="errors.email" class="text-red-500 text-xs mt-1" x-text="errors.email"></div>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Phone *</label>
+          <input type="tel" placeholder="+977 98XXXXXXXX" x-model="booking.phone" :class="errors.phone ? 'border-red-500' : ''"/>
+          <div x-show="errors.phone" class="text-red-500 text-xs mt-1" x-text="errors.phone"></div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Nationality *</label>
+          <select x-model="booking.nationality">
+            <option value="">Select...</option>
+            <option value="Domestic">Domestic (Nepal)</option>
+            <option value="International">International</option>
+          </select>
+          <div x-show="errors.nationality" class="text-red-500 text-xs mt-1" x-text="errors.nationality"></div>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">Special Requests</label>
+        <textarea placeholder="Any dietary requirements, special accommodations..." x-model="booking.notes" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="mt-6 flex justify-between">
+      <button class="btn-outline" @click="bookingStep=1">← Back</button>
+      <button class="btn-primary" @click="nextStep()">Next: Travelers →</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Traveler Count -->
+  <div x-show="bookingStep===3" class="fade-in">
+    <h2 class="serif text-2xl font-bold mb-5">Number of Travelers</h2>
+    <div class="card p-6">
+      <div class="flex items-center justify-center gap-8">
+        <button class="w-12 h-12 rounded-full border-2 border-stone-300 dark:border-gray-600 flex items-center justify-center text-2xl font-bold hover:border-red-600 hover:text-red-600 transition-colors" @click="if(booking.travelersCount > 1) booking.travelersCount--">−</button>
+        <div class="text-center">
+          <div class="text-6xl font-black serif mb-1" style="color:var(--primary)" x-text="booking.travelersCount"></div>
+          <div class="text-stone-500 dark:text-stone-400 text-sm">Traveler<span x-show="booking.travelersCount > 1">s</span></div>
+        </div>
+        <button class="w-12 h-12 rounded-full border-2 border-stone-300 dark:border-gray-600 flex items-center justify-center text-2xl font-bold hover:border-red-600 hover:text-red-600 transition-colors" @click="if(booking.travelersCount < 20) booking.travelersCount++">+</button>
+      </div>
+      <div class="mt-8 bg-stone-50 dark:bg-gray-800 rounded-xl p-4">
+        <div class="flex justify-between text-sm mb-2">
+          <span class="text-stone-500 dark:text-stone-400">Package price</span>
+          <span x-text="currency==='NPR' ? 'NPR '+(selectedPackage ? selectedPackage.priceDomestic.toLocaleString() : 0) : '$'+(selectedPackage ? selectedPackage.priceInternational : 0)+' per person'"></span>
+        </div>
+        <div class="flex justify-between text-sm mb-2">
+          <span class="text-stone-500 dark:text-stone-400">Travelers</span>
+          <span x-text="'× '+booking.travelersCount"></span>
+        </div>
+        <div class="border-t border-stone-200 dark:border-gray-700 pt-3 mt-3 flex justify-between font-bold text-lg">
+          <span>Total</span>
+          <span style="color:var(--primary)" x-text="totalPrice()"></span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6 flex justify-between">
+      <button class="btn-outline" @click="bookingStep=2">← Back</button>
+      <button class="btn-primary" @click="nextStep()">Review Booking →</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Review & Confirm -->
+  <div x-show="bookingStep===4" class="fade-in">
+    <h2 class="serif text-2xl font-bold mb-5">Review & Confirm</h2>
+    <div class="card p-6 space-y-5 mb-6">
+      <div>
+        <h3 class="font-semibold text-sm text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-3">Package Details</h3>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div><div class="text-stone-400 text-xs">Package</div><div class="font-semibold" x-text="selectedPackage ? selectedPackage.name : ''"></div></div>
+          <div><div class="text-stone-400 text-xs">Duration</div><div class="font-semibold" x-text="selectedPackage ? selectedPackage.duration+' Days' : ''"></div></div>
+          <div><div class="text-stone-400 text-xs">Destination</div><div class="font-semibold" x-text="selectedPackage ? getDestName(selectedPackage.destinationId) : ''"></div></div>
+          <div><div class="text-stone-400 text-xs">Travelers</div><div class="font-semibold" x-text="booking.travelersCount+' person(s)'"></div></div>
+        </div>
+      </div>
+      <div class="border-t border-stone-100 dark:border-gray-700 pt-4">
+        <h3 class="font-semibold text-sm text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-3">Personal Details</h3>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div><div class="text-stone-400 text-xs">Name</div><div class="font-semibold" x-text="booking.fullName"></div></div>
+          <div><div class="text-stone-400 text-xs">Email</div><div class="font-semibold" x-text="booking.email"></div></div>
+          <div><div class="text-stone-400 text-xs">Phone</div><div class="font-semibold" x-text="booking.phone"></div></div>
+          <div><div class="text-stone-400 text-xs">Nationality</div><div class="font-semibold" x-text="booking.nationality"></div></div>
+        </div>
+      </div>
+      <div class="border-t border-stone-100 dark:border-gray-700 pt-4">
+        <div class="flex justify-between items-center">
+          <div class="font-bold text-lg">Total Amount</div>
+          <div class="font-black text-2xl" style="color:var(--primary)" x-text="totalPrice()"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Payment placeholder -->
+    <div class="card p-5 mb-6 border-2 border-dashed border-stone-200 dark:border-gray-700">
+      <h3 class="font-semibold mb-3">Payment Method</h3>
+      <div class="grid grid-cols-3 gap-3">
+        <label class="border rounded-lg p-3 flex flex-col items-center gap-2 cursor-pointer hover:border-red-500 transition-colors" :class="paymentMethod==='card' ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : 'border-stone-200 dark:border-gray-700'">
+          <input type="radio" name="payment" value="card" x-model="paymentMethod" class="hidden"/>
+          <span class="text-2xl">💳</span>
+          <span class="text-xs font-semibold">Card</span>
+        </label>
+        <label class="border rounded-lg p-3 flex flex-col items-center gap-2 cursor-pointer hover:border-red-500 transition-colors" :class="paymentMethod==='esewa' ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : 'border-stone-200 dark:border-gray-700'">
+          <input type="radio" name="payment" value="esewa" x-model="paymentMethod" class="hidden"/>
+          <span class="text-2xl">📱</span>
+          <span class="text-xs font-semibold">eSewa</span>
+        </label>
+        <label class="border rounded-lg p-3 flex flex-col items-center gap-2 cursor-pointer hover:border-red-500 transition-colors" :class="paymentMethod==='khalti' ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : 'border-stone-200 dark:border-gray-700'">
+          <input type="radio" name="payment" value="khalti" x-model="paymentMethod" class="hidden"/>
+          <span class="text-2xl">💜</span>
+          <span class="text-xs font-semibold">Khalti</span>
+        </label>
+      </div>
+      <p class="text-xs text-stone-400 mt-3 text-center">Payment integration ready — connect your gateway credentials</p>
+    </div>
+    <div class="flex justify-between">
+      <button class="btn-outline" @click="bookingStep=3">← Back</button>
+      <button class="btn-primary" @click="submitBooking()">Confirm Booking ✓</button>
+    </div>
+  </div>
+
+  <!-- Step 5: Confirmation -->
+  <div x-show="bookingStep===5" class="fade-in text-center py-10">
+    <div class="text-7xl mb-6">🏔️</div>
+    <h2 class="serif text-3xl font-bold mb-3">Booking Confirmed!</h2>
+    <p class="text-stone-500 dark:text-stone-400 mb-4">Your Nepal adventure has been booked successfully.</p>
+    <div class="bg-stone-50 dark:bg-gray-800 rounded-xl p-6 max-w-sm mx-auto mb-8">
+      <div class="text-sm text-stone-400 mb-1">Booking ID</div>
+      <div class="font-black text-2xl serif mb-3" style="color:var(--primary)" x-text="confirmedBookingId"></div>
+      <div class="text-sm text-stone-500 dark:text-stone-400">A confirmation will be sent to <strong x-text="booking.email"></strong></div>
+    </div>
+    <div class="flex gap-4 justify-center">
+      <button class="btn-outline" @click="currentView='home'; scrollTop()">Return Home</button>
+      <button class="btn-primary" @click="currentView='destinations'; scrollTop()">Explore More</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN LOGIN ==================== -->
+<div x-show="currentView==='admin-login'" class="fade-in min-h-screen flex items-center justify-center px-4" style="background:linear-gradient(135deg,#0B0B0D,#1a0508)">
+  <div class="bg-white dark:bg-gray-900 rounded-2xl p-8 w-full max-w-sm shadow-2xl">
+    <div class="text-center mb-8">
+      <div class="serif text-2xl font-bold mb-1" style="color:var(--primary)">Nepal Odyssey</div>
+      <div class="text-stone-500 text-sm">Admin Dashboard</div>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-semibold mb-1">Username</label>
+        <input type="text" placeholder="admin" x-model="adminLogin.username"/>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">Password</label>
+        <input type="password" placeholder="••••••••" x-model="adminLogin.password" @keydown.enter="doAdminLogin()"/>
+      </div>
+      <div x-show="adminLoginError" class="text-red-500 text-sm text-center" x-text="adminLoginError"></div>
+      <button class="btn-primary w-full justify-center" @click="doAdminLogin()">Sign In →</button>
+    </div>
+    <p class="text-xs text-stone-400 text-center mt-4">Demo: admin / nepal2026</p>
+    <div class="text-center mt-4">
+      <button class="text-sm text-stone-400 hover:text-red-600" @click="currentView='home'; scrollTop()">← Back to Site</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div x-show="currentView==='admin'" class="fade-in flex min-h-screen" style="background:#f5f5f7;">
+  <!-- Sidebar -->
+  <div class="admin-sidebar flex flex-col p-4 shrink-0">
+    <div class="text-white p-4 mb-6">
+      <div class="serif font-bold text-lg" style="color:var(--gold)">Nepal Odyssey</div>
+      <div class="text-gray-400 text-xs">Admin Panel</div>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <div class="admin-nav-item" :class="adminTab==='dashboard' ? 'active' : ''" @click="adminTab='dashboard'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="admin-nav-item" :class="adminTab==='bookings' ? 'active' : ''" @click="adminTab='bookings'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Bookings
+      </div>
+      <div class="admin-nav-item" :class="adminTab==='destinations' ? 'active' : ''" @click="adminTab='destinations'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 4.4 8 14 8 14s8-9.6 8-14a8 8 0 0 0-8-8z"/></svg>
+        Destinations
+      </div>
+      <div class="admin-nav-item" :class="adminTab==='safety' ? 'active' : ''" @click="adminTab='safety'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Safety
+      </div>
+      <div class="admin-nav-item" :class="adminTab==='analytics' ? 'active' : ''" @click="adminTab='analytics'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Analytics
+      </div>
+    </nav>
+    <button class="admin-nav-item text-red-400 hover:bg-red-900/20 hover:text-red-300 mt-4" @click="doAdminLogout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Logout
+    </button>
+  </div>
+
+  <!-- Admin Content -->
+  <div class="flex-1 overflow-auto p-6">
+    <!-- DASHBOARD -->
+    <div x-show="adminTab==='dashboard'" class="fade-in">
+      <h1 class="text-2xl font-bold mb-6">Dashboard Overview</h1>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="stat-card">
+          <div class="text-sm text-stone-500 mb-1">Total Bookings</div>
+          <div class="text-3xl font-black" x-text="bookings.length"></div>
+          <div class="text-xs text-green-600 mt-1">↑ All time</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-sm text-stone-500 mb-1">Pending</div>
+          <div class="text-3xl font-black text-yellow-600" x-text="bookings.filter(b=>b.status==='Pending').length"></div>
+          <div class="text-xs text-stone-400 mt-1">Awaiting confirmation</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-sm text-stone-500 mb-1">Confirmed</div>
+          <div class="text-3xl font-black text-green-600" x-text="bookings.filter(b=>b.status==='Confirmed').length"></div>
+          <div class="text-xs text-stone-400 mt-1">Ready to travel</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-sm text-stone-500 mb-1">Destinations</div>
+          <div class="text-3xl font-black" style="color:var(--primary)" x-text="destinations.length"></div>
+          <div class="text-xs text-stone-400 mt-1">Active listings</div>
+        </div>
+      </div>
+
+      <!-- Recent Bookings Table -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden mb-8">
+        <div class="p-5 border-b border-stone-100 dark:border-gray-700 flex justify-between items-center">
+          <h2 class="font-bold">Recent Bookings</h2>
+          <button class="text-sm" style="color:var(--primary)" @click="adminTab='bookings'">View All →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-stone-50 dark:bg-gray-700">
+              <tr>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">ID</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Name</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Package</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 dark:divide-gray-700">
+              <template x-for="b in bookings.slice(0,5)" :key="b.id">
+                <tr class="hover:bg-stone-50 dark:hover:bg-gray-700/50">
+                  <td class="px-4 py-3 font-mono text-xs text-stone-400" x-text="b.id"></td>
+                  <td class="px-4 py-3 font-semibold" x-text="b.fullName"></td>
+                  <td class="px-4 py-3 text-stone-500 dark:text-stone-400" x-text="b.packageName"></td>
+                  <td class="px-4 py-3"><span :class="'status-'+b.status.toLowerCase()" x-text="b.status"></span></td>
+                </tr>
+              </template>
+              <tr x-show="bookings.length===0">
+                <td colspan="4" class="text-center py-8 text-stone-400">No bookings yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top Destinations -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-stone-100 dark:border-gray-700">
+          <h2 class="font-bold">Top Destinations</h2>
+        </div>
+        <div class="p-5 space-y-3">
+          <template x-for="(d, i) in destinations.slice(0,5)" :key="d.id">
+            <div class="flex items-center gap-4">
+              <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black text-white" style="background:var(--primary)" x-text="i+1"></div>
+              <img :src="d.image" class="w-10 h-10 rounded-lg object-cover"/>
+              <div class="flex-1">
+                <div class="font-semibold text-sm" x-text="d.name"></div>
+                <div class="text-xs text-stone-400" x-text="d.region"></div>
+              </div>
+              <div class="text-sm font-semibold" style="color:var(--primary)"><span class="rating-star">★</span> <span x-text="d.rating"></span></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS TAB -->
+    <div x-show="adminTab==='bookings'" class="fade-in">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">All Bookings</h1>
+        <div class="text-sm text-stone-500 dark:text-stone-400" x-text="bookings.length+' total'"></div>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-stone-50 dark:bg-gray-700">
+              <tr>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Booking ID</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Traveler</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Package</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Travelers</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Date</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Status</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 dark:divide-gray-700">
+              <template x-for="b in bookings" :key="b.id">
+                <tr class="hover:bg-stone-50 dark:hover:bg-gray-700/50">
+                  <td class="px-4 py-3 font-mono text-xs text-stone-400" x-text="b.id"></td>
+                  <td class="px-4 py-3">
+                    <div class="font-semibold" x-text="b.fullName"></div>
+                    <div class="text-xs text-stone-400" x-text="b.email"></div>
+                  </td>
+                  <td class="px-4 py-3 text-stone-600 dark:text-stone-400" x-text="b.packageName"></td>
+                  <td class="px-4 py-3" x-text="b.travelersCount"></td>
+                  <td class="px-4 py-3 text-xs text-stone-400" x-text="new Date(b.timestamp).toLocaleDateString()"></td>
+                  <td class="px-4 py-3"><span :class="'status-'+b.status.toLowerCase()" x-text="b.status"></span></td>
+                  <td class="px-4 py-3">
+                    <select class="text-xs border border-stone-200 dark:border-gray-600 rounded p-1 bg-white dark:bg-gray-800" @change="updateBookingStatus(b.id, $event.target.value)">
+                      <option value="Pending" :selected="b.status==='Pending'">Pending</option>
+                      <option value="Confirmed" :selected="b.status==='Confirmed'">Confirmed</option>
+                      <option value="Completed" :selected="b.status==='Completed'">Completed</option>
+                      <option value="Cancelled" :selected="b.status==='Cancelled'">Cancelled</option>
+                    </select>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="bookings.length===0">
+                <td colspan="7" class="text-center py-12 text-stone-400">
+                  <div class="text-4xl mb-3">📋</div>
+                  <div>No bookings yet. They'll appear here when customers book.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESTINATIONS TAB -->
+    <div x-show="adminTab==='destinations'" class="fade-in">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Manage Destinations</h1>
+        <button class="btn-primary text-sm" @click="openAddDestModal()">+ Add Destination</button>
+      </div>
+
+      <!-- Add/Edit Destination Modal -->
+      <div x-show="showDestModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" @click.self="showDestModal=false">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 w-full max-w-lg max-h-screen overflow-y-auto">
+          <h2 class="font-bold text-xl mb-5" x-text="editingDest ? 'Edit Destination' : 'Add Destination'"></h2>
+          <div class="space-y-3">
+            <div><label class="block text-sm font-semibold mb-1">Name</label><input x-model="destForm.name" type="text"/></div>
+            <div><label class="block text-sm font-semibold mb-1">Region</label>
+              <select x-model="destForm.region">
+                <template x-for="r in regions"><option :value="r" x-text="r"></option></template>
+              </select>
+            </div>
+            <div><label class="block text-sm font-semibold mb-1">Description</label><textarea x-model="destForm.description" rows="2"></textarea></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-sm font-semibold mb-1">Price (NPR)</label><input x-model="destForm.priceDomestic" type="number"/></div>
+              <div><label class="block text-sm font-semibold mb-1">Price (USD)</label><input x-model="destForm.priceInternational" type="number"/></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-sm font-semibold mb-1">Rating</label><input x-model="destForm.rating" type="number" min="1" max="5" step="0.1"/></div>
+              <div><label class="block text-sm font-semibold mb-1">Safety Level</label>
+                <select x-model="destForm.safetyLevel">
+                  <option value="Safe">Safe</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Caution">Caution</option>
+                </select>
+              </div>
+            </div>
+            <div><label class="block text-sm font-semibold mb-1">Image URL</label><input x-model="destForm.image" type="text"/></div>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <button class="btn-outline flex-1 justify-center" @click="showDestModal=false">Cancel</button>
+            <button class="btn-primary flex-1 justify-center" @click="saveDest()">Save Destination</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-stone-50 dark:bg-gray-700">
+              <tr>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Destination</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Region</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Price (NPR)</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Price (USD)</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Safety</th>
+                <th class="text-left px-4 py-3 font-semibold text-stone-500 dark:text-stone-400">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 dark:divide-gray-700">
+              <template x-for="d in destinations" :key="d.id">
+                <tr class="hover:bg-stone-50 dark:hover:bg-gray-700/50">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <img :src="d.image" class="w-8 h-8 rounded object-cover"/>
+                      <span class="font-semibold" x-text="d.name"></span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 text-stone-500 dark:text-stone-400" x-text="d.region"></td>
+                  <td class="px-4 py-3" x-text="'NPR '+d.priceDomestic.toLocaleString()"></td>
+                  <td class="px-4 py-3" x-text="'$'+d.priceInternational"></td>
+                  <td class="px-4 py-3"><span :class="'safety-'+d.safetyLevel.toLowerCase()" x-text="d.safetyLevel"></span></td>
+                  <td class="px-4 py-3">
+                    <div class="flex gap-2">
+                      <button class="text-xs px-3 py-1 rounded border border-stone-200 dark:border-gray-600 hover:border-red-500 hover:text-red-600 transition-colors" @click="editDest(d)">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAFETY TAB -->
+    <div x-show="adminTab==='safety'" class="fade-in">
+      <h1 class="text-2xl font-bold mb-6">Safety Control</h1>
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mb-6">
+        <h2 class="font-bold text-lg mb-3">Global Safety Override</h2>
+        <p class="text-stone-500 dark:text-stone-400 text-sm mb-5">Update safety status across all destinations at once in case of a national emergency or general alert.</p>
+        <div class="flex flex-wrap gap-3">
+          <button class="px-5 py-2.5 rounded-lg font-semibold text-sm bg-green-100 text-green-800 hover:bg-green-200 transition-colors dark:bg-green-900/30 dark:text-green-400" @click="setAllSafety('Safe')">✅ Set All Safe</button>
+          <button class="px-5 py-2.5 rounded-lg font-semibold text-sm bg-yellow-100 text-yellow-800 hover:bg-yellow-200 transition-colors dark:bg-yellow-900/30 dark:text-yellow-400" @click="setAllSafety('Moderate')">⚠️ Set All Moderate</button>
+          <button class="px-5 py-2.5 rounded-lg font-semibold text-sm bg-red-100 text-red-800 hover:bg-red-200 transition-colors dark:bg-red-900/30 dark:text-red-400" @click="setAllSafety('Caution')">🚨 Set All Caution</button>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-stone-100 dark:border-gray-700 font-bold">Per-Destination Safety</div>
+        <div class="divide-y divide-stone-100 dark:divide-gray-700">
+          <template x-for="d in destinations" :key="d.id">
+            <div class="flex items-center justify-between px-5 py-3">
+              <div>
+                <div class="font-semibold text-sm" x-text="d.name"></div>
+                <div class="text-xs text-stone-400" x-text="d.region"></div>
+              </div>
+              <select class="text-xs border border-stone-200 dark:border-gray-600 rounded p-1 bg-white dark:bg-gray-800" :value="d.safetyLevel" @change="updateDestSafety(d.id, $event.target.value)">
+                <option value="Safe">Safe</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Caution">Caution</option>
+              </select>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS TAB -->
+    <div x-show="adminTab==='analytics'" class="fade-in">
+      <h1 class="text-2xl font-bold mb-6">Analytics Dashboard</h1>
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <!-- Traffic split -->
+        <div class="stat-card">
+          <h2 class="font-bold mb-4">Traveler Breakdown</h2>
+          <div class="flex gap-4 items-center">
+            <div class="flex-1">
+              <div class="flex justify-between text-sm mb-1"><span>Domestic</span><span class="font-bold">38%</span></div>
+              <div class="h-3 bg-stone-100 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:38%;background:var(--primary)"></div></div>
+              <div class="flex justify-between text-sm mb-1 mt-3"><span>International</span><span class="font-bold">62%</span></div>
+              <div class="h-3 bg-stone-100 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:62%;background:var(--gold)"></div></div>
+            </div>
+          </div>
+          <div class="flex gap-4 mt-5">
+            <div class="text-center flex-1 bg-stone-50 dark:bg-gray-700 rounded-lg p-3">
+              <div class="text-2xl font-black" style="color:var(--primary)">3,116</div>
+              <div class="text-xs text-stone-500">Domestic</div>
+            </div>
+            <div class="text-center flex-1 bg-stone-50 dark:bg-gray-700 rounded-lg p-3">
+              <div class="text-2xl font-black" style="color:var(--gold)">5,084</div>
+              <div class="text-xs text-stone-500">International</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Trends -->
+        <div class="stat-card">
+          <h2 class="font-bold mb-4">Monthly Bookings (2026)</h2>
+          <div class="flex items-end gap-2 h-32">
+            <template x-for="(v,i) in [45,62,78,91,110,134,98,82,65,55,40,30]" :key="i">
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full rounded-t" style="background:var(--primary)" :style="'height:'+(v/134*100)+'%;min-height:4px;opacity:'+(i<=5?1:0.4)"></div>
+                <div class="text-xs text-stone-400" x-text="['J','F','M','A','M','J','J','A','S','O','N','D'][i]"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most viewed destinations -->
+      <div class="stat-card">
+        <h2 class="font-bold mb-4">Most Viewed Destinations</h2>
+        <div class="space-y-3">
+          <template x-for="(d,i) in destinations.slice(0,8)" :key="d.id">
+            <div class="flex items-center gap-4">
+              <div class="w-6 text-sm font-bold text-stone-400" x-text="i+1+'.'" ></div>
+              <div class="flex-1">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium" x-text="d.name"></span>
+                  <span class="text-stone-500" x-text="Math.floor(Math.random()*500+200)+' views'"></span>
+                </div>
+                <div class="h-2 bg-stone-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full" style="background:var(--primary)" :style="'width:'+(100-i*10)+'%'"></div>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function app() {
+  return {
+    // ====== STATE ======
+    currentView: 'home',
+    prevView: 'destinations',
+    darkMode: false,
+    currency: 'USD',
+    mobileMenuOpen: false,
+    toasts: [],
+
+    // Destinations
+    destinations: [],
+    selectedDest: null,
+    search: '',
+    selectedRegion: '',
+    selectedSafety: '',
+    sortBy: '',
+    favorites: [],
+    recentlyViewed: [],
+
+    // Booking
+    bookingStep: 1,
+    bookingSteps: ['Package', 'Details', 'Travelers', 'Confirm'],
+    selectedPackage: null,
+    booking: { fullName:'', email:'', phone:'', nationality:'', notes:'', travelersCount:1 },
+    errors: {},
+    paymentMethod: 'card',
+    confirmedBookingId: '',
+    bookings: [],
+
+    // Admin
+    adminLogin: { username:'', password:'' },
+    adminLoginError: '',
+    adminTab: 'dashboard',
+    showDestModal: false,
+    editingDest: null,
+    destForm: { name:'', region:'', description:'', priceDomestic:0, priceInternational:0, rating:4.5, safetyLevel:'Safe', image:'', highlights:[] },
+
+    // ====== COMPUTED ======
+    get regions() {
+      return [...new Set(this.destinations.map(d=>d.region))];
+    },
+    get filteredDestinations() {
+      let ds = [...this.destinations];
+      if(this.search) {
+        const q = this.search.toLowerCase();
+        ds = ds.filter(d => d.name.toLowerCase().includes(q) || d.region.toLowerCase().includes(q) || d.description.toLowerCase().includes(q));
+      }
+      if(this.selectedRegion) ds = ds.filter(d=>d.region===this.selectedRegion);
+      if(this.selectedSafety) ds = ds.filter(d=>d.safetyLevel===this.selectedSafety);
+      if(this.sortBy==='rating') ds.sort((a,b)=>b.rating-a.rating);
+      else if(this.sortBy==='price-asc') ds.sort((a,b)=>a.priceInternational-b.priceInternational);
+      else if(this.sortBy==='price-desc') ds.sort((a,b)=>b.priceInternational-a.priceInternational);
+      else if(this.sortBy==='name') ds.sort((a,b)=>a.name.localeCompare(b.name));
+      return ds;
+    },
+
+    // ====== INIT ======
+    init() {
+      this.destinations = this.getDestinationsData();
+      this.darkMode = localStorage.getItem('darkMode') === 'true';
+      this.favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+      this.bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      // Check admin session
+      if(localStorage.getItem('adminToken') === 'nepal2026_admin') {
+        // Don't auto-login, require explicit login
+      }
+    },
+
+    // ====== UTILITIES ======
+    scrollTop() { window.scrollTo({top:0,behavior:'smooth'}); },
+    saveDarkMode() { localStorage.setItem('darkMode', this.darkMode); },
+    toast(msg, type='success') {
+      const id = Date.now();
+      this.toasts.push({id, msg, type});
+      setTimeout(() => { this.toasts = this.toasts.filter(t=>t.id!==id); }, 3500);
+    },
+    formatPrice(dest) {
+      if(this.currency==='NPR') return 'NPR ' + dest.priceDomestic.toLocaleString();
+      return '$' + dest.priceInternational;
+    },
+    totalPrice() {
+      if(!this.selectedPackage) return '—';
+      const count = this.booking.travelersCount;
+      if(this.currency==='NPR') return 'NPR ' + (this.selectedPackage.priceDomestic * count).toLocaleString();
+      return '$' + (this.selectedPackage.priceInternational * count).toLocaleString();
+    },
+    generateId() {
+      return 'NO-' + Math.random().toString(36).substr(2,6).toUpperCase() + '-' + Date.now().toString().slice(-4);
+    },
+
+    // ====== DESTINATIONS ======
+    openDestination(dest) {
+      this.prevView = this.currentView;
+      this.selectedDest = dest;
+      this.currentView = 'detail';
+      this.scrollTop();
+      // Track recently viewed
+      this.recentlyViewed = [dest.id, ...this.recentlyViewed.filter(id=>id!==dest.id)].slice(0,5);
+    },
+    toggleFavorite(id) {
+      if(this.favorites.includes(id)) {
+        this.favorites = this.favorites.filter(f=>f!==id);
+        this.toast('Removed from favorites', 'info');
+      } else {
+        this.favorites.push(id);
+        this.toast('Added to favorites ♥', 'success');
+      }
+      localStorage.setItem('favorites', JSON.stringify(this.favorites));
+    },
+    getPackagesForDest(destId) {
+      return this.packages.filter(p=>p.destinationId===destId);
+    },
+    getDestName(destId) {
+      const d = this.destinations.find(d=>d.id===destId);
+      return d ? d.name : 'Nepal';
+    },
+    selectPackageFromDest(dest) {
+      const pkgs = this.getPackagesForDest(dest.id);
+      if(pkgs.length) this.selectedPackage = pkgs[0];
+    },
+
+    // ====== BOOKING ======
+    nextStep() {
+      if(this.bookingStep===1) {
+        if(!this.selectedPackage) { this.toast('Please select a package', 'error'); return; }
+        this.bookingStep = 2;
+      } else if(this.bookingStep===2) {
+        this.errors = {};
+        if(!this.booking.fullName) this.errors.fullName = 'Full name is required';
+        if(!this.booking.email || !/\S+@\S+\.\S+/.test(this.booking.email)) this.errors.email = 'Valid email required';
+        if(!this.booking.phone) this.errors.phone = 'Phone number is required';
+        if(!this.booking.nationality) this.errors.nationality = 'Please select nationality';
+        if(Object.keys(this.errors).length) return;
+        this.bookingStep = 3;
+      } else if(this.bookingStep===3) {
+        this.bookingStep = 4;
+      }
+    },
+    submitBooking() {
+      const id = this.generateId();
+      const b = {
+        id,
+        fullName: this.booking.fullName,
+        email: this.booking.email,
+        phone: this.booking.phone,
+        nationality: this.booking.nationality,
+        packageId: this.selectedPackage.id,
+        packageName: this.selectedPackage.name,
+        travelersCount: this.booking.travelersCount,
+        notes: this.booking.notes,
+        status: 'Pending',
+        timestamp: Date.now()
+      };
+      this.bookings.unshift(b);
+      localStorage.setItem('bookings', JSON.stringify(this.bookings));
+      this.confirmedBookingId = id;
+      this.bookingStep = 5;
+      this.toast('Booking confirmed! ID: ' + id);
+      // Reset form for next use
+      this.booking = { fullName:'', email:'', phone:'', nationality:'', notes:'', travelersCount:1 };
+    },
+
+    // ====== ADMIN ======
+    doAdminLogin() {
+      if(this.adminLogin.username==='admin' && this.adminLogin.password==='nepal2026') {
+        localStorage.setItem('adminToken', 'nepal2026_admin');
+        this.currentView = 'admin';
+        this.adminLoginError = '';
+        this.toast('Welcome to Admin Dashboard');
+      } else {
+        this.adminLoginError = 'Invalid credentials. Try admin / nepal2026';
+      }
+    },
+    doAdminLogout() {
+      localStorage.removeItem('adminToken');
+      this.currentView = 'home';
+      this.scrollTop();
+    },
+    updateBookingStatus(id, status) {
+      const b = this.bookings.find(b=>b.id===id);
+      if(b) {
+        b.status = status;
+        localStorage.setItem('bookings', JSON.stringify(this.bookings));
+        this.toast('Status updated to ' + status);
+      }
+    },
+    openAddDestModal() {
+      this.editingDest = null;
+      this.destForm = { name:'', region:'Everest', description:'', priceDomestic:15000, priceInternational:200, rating:4.5, safetyLevel:'Safe', image:'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80', highlights:[] };
+      this.showDestModal = true;
+    },
+    editDest(d) {
+      this.editingDest = d;
+      this.destForm = { ...d };
+      this.showDestModal = true;
+    },
+    saveDest() {
+      if(this.editingDest) {
+        const i = this.destinations.findIndex(d=>d.id===this.editingDest.id);
+        if(i>-1) this.destinations[i] = { ...this.editingDest, ...this.destForm };
+        this.toast('Destination updated!');
+      } else {
+        this.destinations.push({ id: 'dest-'+Date.now(), ...this.destForm, highlights: ['New', 'Featured'] });
+        this.toast('Destination added!');
+      }
+      this.showDestModal = false;
+    },
+    setAllSafety(level) {
+      this.destinations = this.destinations.map(d=>({...d, safetyLevel:level}));
+      this.toast('Safety level set to "'+level+'" for all destinations', 'info');
+    },
+    updateDestSafety(id, level) {
+      const d = this.destinations.find(d=>d.id===id);
+      if(d) { d.safetyLevel = level; this.toast('Safety updated for '+d.name); }
+    },
+
+    // ====== REVIEWS ======
+    reviews: [
+      { name:'Emma Richardson', country:'🇬🇧 United Kingdom', text:'The Everest Base Camp trek with Nepal Odyssey was the most incredible experience of my life. Every detail was perfectly arranged.' },
+      { name:'Rajesh Sharma', country:'🇳🇵 Nepal', text:'Even as a local, Nepal Odyssey showed me places I had never seen. The Upper Mustang tour was phenomenal.' },
+      { name:'Kenji Yamamoto', country:'🇯🇵 Japan', text:'Professional guides, stunning landscapes, and unbeatable prices. Already planning my next Nepal trip with this team!' },
+    ],
+
+    // ====== PACKAGES DATA ======
+    get packages() {
+      return [
+        {
+          id:'pkg-1', destinationId:'dest-1', name:'Everest Base Camp Classic', duration:14,
+          priceDomestic:85000, priceInternational:1200,
+          itinerary:[
+            {title:'Fly to Lukla', desc:'Scenic mountain flight from Kathmandu'},
+            {title:'Trek to Phakding', desc:'Follow the Dudh Koshi river valley'},
+            {title:'Trek to Namche Bazaar', desc:'Crossing suspension bridges'},
+            {title:'Acclimatization Day', desc:'Explore Namche & Everest View Hotel'},
+            {title:'Trek to Tengboche', desc:'Visit famous monastery'},
+            {title:'Trek to Dingboche', desc:'High altitude village'},
+            {title:'Acclimatization', desc:'Hike to Nangkartshang Peak'},
+            {title:'Trek to Lobuche', desc:'Along the Khumbu Glacier'},
+            {title:'Trek to Gorak Shep & EBC', desc:'Reach Everest Base Camp at 5,364m'},
+            {title:'Kala Patthar Sunrise', desc:'Best view of Everest at 5,545m'},
+            {title:'Trek to Pheriche', desc:'Descend through rhododendron forests'},
+            {title:'Trek to Namche', desc:'Back through Tengboche'},
+            {title:'Trek to Lukla', desc:'Final day of trekking'},
+            {title:'Fly back to Kathmandu', desc:'Farewell dinner at local restaurant'},
+          ]
+        },
+        {
+          id:'pkg-2', destinationId:'dest-3', name:'Annapurna Circuit', duration:18,
+          priceDomestic:90000, priceInternational:1400,
+          itinerary:[
+            {title:'Drive to Besisahar', desc:'Start of the circuit'},
+            {title:'Trek to Bahundanda', desc:'Through rice terraces'},
+            {title:'Trek to Chamje', desc:'Entering Marsyangdi valley'},
+            {title:'Trek to Bagarchap', desc:'First Tibetan village'},
+            {title:'Trek to Chame', desc:'District headquarters'},
+            {title:'Trek to Pisang', desc:'Apple orchards and views'},
+            {title:'Trek to Manang', desc:'Longest acclimatization stop'},
+            {title:'Acclimatization Day', desc:'Explore Ice Lake'},
+            {title:'Trek to Yak Kharka', desc:'High pastures'},
+            {title:'Trek to Thorong Phedi', desc:'Final camp before pass'},
+            {title:'Thorong La Pass', desc:'Cross at 5,416m — the high point!'},
+            {title:'Muktinath Temple', desc:'Sacred pilgrimage site'},
+            {title:'Drive to Jomsom', desc:'Wind capital of Nepal'},
+            {title:'Flight to Pokhara', desc:'Rest in the lake city'},
+            {title:'Pokhara Sightseeing', desc:'Phewa Lake, Peace Pagoda'},
+            {title:'Drive to Kathmandu', desc:'Tourist bus journey'},
+            {title:'Kathmandu Tour', desc:'Pashupatinath, Boudhanath'},
+            {title:'Departure', desc:'Safe travels!'},
+          ]
+        },
+        {
+          id:'pkg-3', destinationId:'dest-7', name:'Kathmandu Cultural Heritage', duration:5,
+          priceDomestic:18000, priceInternational:280,
+          itinerary:[
+            {title:'Arrival & Thamel Walk', desc:'Settle into Kathmandu'},
+            {title:'Pashupatinath & Boudhanath', desc:'Two UNESCO World Heritage sites'},
+            {title:'Swayambhunath & Durbar Square', desc:'Monkey Temple and medieval palace'},
+            {title:'Bhaktapur Day Trip', desc:'Pottery square and pagodas'},
+            {title:'Patan Museum & Departure', desc:'Golden Temple and museum visit'},
+          ]
+        },
+        {
+          id:'pkg-4', destinationId:'dest-15', name:'Chitwan Jungle Safari', duration:4,
+          priceDomestic:22000, priceInternational:350,
+          itinerary:[
+            {title:'Drive to Chitwan', desc:'5-hour scenic highway journey'},
+            {title:'Elephant Safari & Canoe Ride', desc:'Spot rhinos and crocodiles'},
+            {title:'Jungle Walk & Bird Watching', desc:'500+ species of birds'},
+            {title:'Cultural Show & Return', desc:'Tharu cultural program'},
+          ]
+        },
+        {
+          id:'pkg-5', destinationId:'dest-20', name:'Upper Mustang Expedition', duration:12,
+          priceDomestic:120000, priceInternational:2200,
+          itinerary:[
+            {title:'Fly to Jomsom', desc:'Scenic Himalayan flight'},
+            {title:'Trek to Kagbeni', desc:'Gateway to Upper Mustang'},
+            {title:'Reach Lo-Manthang', desc:'Walled capital of Mustang'},
+            {title:'Explore Lo-Manthang', desc:'Ancient caves and monasteries'},
+            {title:'Chhosar Valley', desc:'Sky caves and rock art'},
+            {title:'Return to Jomsom', desc:'Fly back to Pokhara'},
+          ]
+        },
+      ];
+    },
+
+    // ====== DESTINATIONS DATA (50 destinations) ======
+    getDestinationsData() {
+      return [
+        {id:'dest-1',name:'Everest Base Camp',region:'Everest',description:'The legendary trek to the foot of the world\'s highest mountain. Experience dramatic Khumbu glaciers, Sherpa culture, and breathtaking Himalayan scenery at 5,364 meters.',priceDomestic:85000,priceInternational:1200,rating:4.9,image:'https://images.unsplash.com/photo-1510797215324-95aa89f43c33?w=600&q=80',highlights:['World\'s Highest Base Camp','Khumbu Glacier','Sherpa Culture','Namche Bazaar'],safetyLevel:'Moderate'},
+        {id:'dest-2',name:'Kala Patthar',region:'Everest',description:'The most iconic viewpoint for Mount Everest, standing at 5,545m. Offers the best panoramic view of Everest and surrounding peaks especially at sunrise.',priceDomestic:80000,priceInternational:1100,rating:4.9,image:'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80',highlights:['Everest Panorama','Sunrise Views','5545m Altitude','Photography'],safetyLevel:'Moderate'},
+        {id:'dest-3',name:'Annapurna Circuit',region:'Annapurna',description:'One of the world\'s classic treks circling the Annapurna massif. The route crosses the Thorong La pass at 5,416m and passes through diverse landscapes and cultures.',priceDomestic:90000,priceInternational:1400,rating:4.8,image:'https://images.unsplash.com/photo-1580654843061-8c90a9f5a718?w=600&q=80',highlights:['Thorong La Pass','Muktinath Temple','Tilicho Lake','Diverse Landscapes'],safetyLevel:'Moderate'},
+        {id:'dest-4',name:'Annapurna Base Camp',region:'Annapurna',description:'Trek through lush rhododendron forests to the heart of the Annapurna Sanctuary at 4,130m, surrounded by 360-degree mountain views.',priceDomestic:55000,priceInternational:800,rating:4.8,image:'https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=600&q=80',highlights:['Sanctuary Views','Rhododendron Forest','Hot Springs','Gurung Villages'],safetyLevel:'Safe'},
+        {id:'dest-5',name:'Gokyo Lakes',region:'Everest',description:'A series of stunning turquoise glacial lakes in the Khumbu region, with the famous Gokyo Ri viewpoint offering spectacular views of Everest, Cho Oyu, and Makalu.',priceDomestic:75000,priceInternational:1050,rating:4.7,image:'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80',highlights:['Turquoise Lakes','Gokyo Ri','Ngozumpa Glacier','Five Lakes Trek'],safetyLevel:'Moderate'},
+        {id:'dest-6',name:'Langtang Valley',region:'Langtang',description:'The closest trekking destination from Kathmandu, offering pristine alpine scenery, Tamang culture, and the glacial Langtang valley at the foot of Langtang Lirung.',priceDomestic:35000,priceInternational:500,rating:4.6,image:'https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&q=80',highlights:['Tamang Heritage','Yala Peak','Kyanjin Gompa','Cheese Factory'],safetyLevel:'Safe'},
+        {id:'dest-7',name:'Kathmandu Valley',region:'Cultural',description:'A UNESCO World Heritage Site trove — seven monument zones including Pashupatinath, Boudhanath, Swayambhunath, and three royal Durbar Squares.',priceDomestic:12000,priceInternational:180,rating:4.8,image:'https://images.unsplash.com/photo-1609944212419-b77a72e9b1b7?w=600&q=80',highlights:['7 Heritage Sites','Pashupatinath','Boudhanath','Medieval Architecture'],safetyLevel:'Safe'},
+        {id:'dest-8',name:'Pokhara',region:'Annapurna',description:'Nepal\'s adventure capital, set on the shores of Phewa Lake with stunning reflections of the Annapurna range. Base for paragliding, kayaking, and countless treks.',priceDomestic:20000,priceInternational:300,rating:4.8,image:'https://images.unsplash.com/photo-1622818432452-ddb3ef7b5f9b?w=600&q=80',highlights:['Phewa Lake','Paragliding','Peace Pagoda','World Peace Stupa'],safetyLevel:'Safe'},
+        {id:'dest-9',name:'Manaslu Circuit',region:'Manaslu',description:'A restricted area trek around the world\'s eighth highest mountain (8,163m). Less crowded than Everest or Annapurna with spectacular scenery and authentic culture.',priceDomestic:95000,priceInternational:1500,rating:4.7,image:'https://images.unsplash.com/photo-1573819695186-89698b5a7dc7?w=600&q=80',highlights:['Remote Trek','Larkya La Pass','Nubri Culture','Off-the-beaten-path'],safetyLevel:'Moderate'},
+        {id:'dest-10',name:'Upper Mustang',region:'Mustang',description:'The Last Forbidden Kingdom of Nepal, a high-altitude desert preserving ancient Tibetan culture. Famous for its painted cliffs, monasteries, and Lo-Manthang walled city.',priceDomestic:120000,priceInternational:2200,rating:4.9,image:'https://images.unsplash.com/photo-1625751394137-1b7c84fe7b17?w=600&q=80',highlights:['Lo-Manthang','Sky Caves','Tibetan Culture','Desert Landscape'],safetyLevel:'Safe'},
+        {id:'dest-11',name:'Bhaktapur',region:'Cultural',description:'The best-preserved medieval city in the Kathmandu Valley, with its famous Pottery Square, 55-Window Palace, and rich Newari art and architecture.',priceDomestic:8000,priceInternational:120,rating:4.7,image:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80',highlights:['55-Window Palace','Pottery Square','Dattatraya Temple','Newari Cuisine'],safetyLevel:'Safe'},
+        {id:'dest-12',name:'Patan (Lalitpur)',region:'Cultural',description:'City of Fine Arts, home to the magnificent Patan Durbar Square, Golden Temple, and the Patan Museum — arguably the finest museum in South Asia.',priceDomestic:8000,priceInternational:110,rating:4.7,image:'https://images.unsplash.com/photo-1590077428593-a55bb07c4665?w=600&q=80',highlights:['Patan Museum','Krishna Mandir','Golden Temple','Bronze Arts'],safetyLevel:'Safe'},
+        {id:'dest-13',name:'Chitwan National Park',region:'Terai',description:'Nepal\'s first national park, home to one-horned rhinos, Bengal tigers, gharial crocodiles, and over 500 bird species. UNESCO World Heritage Site.',priceDomestic:22000,priceInternational:350,rating:4.7,image:'https://images.unsplash.com/photo-1612878010854-1250dfc5000a?w=600&q=80',highlights:['Rhino Safari','Tiger Reserve','Elephant Rides','Tharu Culture'],safetyLevel:'Safe'},
+        {id:'dest-14',name:'Bardia National Park',region:'Terai',description:'Nepal\'s largest national park, offering more authentic and less-visited wildlife experiences than Chitwan. High chance of seeing tigers and Gangetic dolphins.',priceDomestic:25000,priceInternational:400,rating:4.6,image:'https://images.unsplash.com/photo-1549366021-9f761d040a4b?w=600&q=80',highlights:['Tiger Spotting','Gangetic Dolphins','Untouched Wilderness','Tharu Villages'],safetyLevel:'Safe'},
+        {id:'dest-15',name:'Lumbini',region:'Terai',description:'The birthplace of Lord Buddha, a UNESCO World Heritage Site featuring the sacred Maya Devi Temple, Ashoka Pillar, and the international Buddhist monasteries from 40+ countries.',priceDomestic:15000,priceInternational:220,rating:4.7,image:'https://images.unsplash.com/photo-1597659840993-a68e63e3a6b4?w=600&q=80',highlights:['Maya Devi Temple','Ashoka Pillar','World Peace Flame','Buddhist Monasteries'],safetyLevel:'Safe'},
+        {id:'dest-16',name:'Rara Lake',region:'Karnali',description:'Nepal\'s largest lake, hidden in the remote northwest — a pristine jewel at 2,990m surrounded by dense forests. The clearest lake in South Asia.',priceDomestic:65000,priceInternational:1000,rating:4.8,image:'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=600&q=80',highlights:['Largest Nepal Lake','Remote Location','Crystal Clear Water','Untouched Nature'],safetyLevel:'Safe'},
+        {id:'dest-17',name:'Tilicho Lake',region:'Annapurna',description:'One of the highest lakes in the world at 4,919m, on a challenging side trip from the Annapurna Circuit. Absolutely breathtaking high-altitude scenery.',priceDomestic:55000,priceInternational:850,rating:4.8,image:'https://images.unsplash.com/photo-1598994158790-2c7e8e46f157?w=600&q=80',highlights:['World\'s Highest Lakes','Glacial Scenery','Remote Access','Dramatic Cliffs'],safetyLevel:'Moderate'},
+        {id:'dest-18',name:'Gosaikunda Lakes',region:'Langtang',description:'A sacred Hindu pilgrimage site in the Langtang region, featuring a series of glacial lakes at 4,380m. Thousands of pilgrims visit during the Janai Purnima festival.',priceDomestic:35000,priceInternational:500,rating:4.6,image:'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=600&q=80',highlights:['Sacred Lakes','Pilgrimage Site','Helambu Trek','Alpine Scenery'],safetyLevel:'Safe'},
+        {id:'dest-19',name:'Phoksundo Lake',region:'Dolpo',description:'Nepal\'s deepest lake with extraordinary turquoise-blue color, located in remote Dolpo. The setting of the classic film "Himalaya" and one of Nepal\'s most stunning sights.',priceDomestic:80000,priceInternational:1400,rating:4.9,image:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',highlights:['Deepest Nepal Lake','Turquoise Blue','Dolpo Trek','Remote Wilderness'],safetyLevel:'Moderate'},
+        {id:'dest-20',name:'Swayambhunath',region:'Cultural',description:'The ancient Monkey Temple perched on a hilltop in Kathmandu, one of the oldest religious sites in Nepal with its iconic all-seeing Buddha eyes painted on the stupa.',priceDomestic:5000,priceInternational:80,rating:4.6,image:'https://images.unsplash.com/photo-1579427421635-a0015b804b2e?w=600&q=80',highlights:['Monkey Temple','Buddha Eyes','Panoramic Views','Sunrise Visits'],safetyLevel:'Safe'},
+        {id:'dest-21',name:'Boudhanath Stupa',region:'Cultural',description:'One of the largest stupas in the world and the holiest Tibetan Buddhist temple outside Tibet. The area around it is filled with monasteries, shops, and cafes.',priceDomestic:5000,priceInternational:75,rating:4.8,image:'https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&q=80',highlights:['UNESCO Heritage','Tibetan Culture','Evening Prayers','Butter Lamps'],safetyLevel:'Safe'},
+        {id:'dest-22',name:'Nagarkot',region:'Cultural',description:'A hilltop town east of Kathmandu, famous for its panoramic views of the Himalayas. One of the best sunrise points over the Himalayas from Kathmandu Valley.',priceDomestic:10000,priceInternational:150,rating:4.5,image:'https://images.unsplash.com/photo-1578927645560-d2a5f9d30a28?w=600&q=80',highlights:['Himalayan Sunrise','Mountain Panorama','Easy Day Trek','Resort Hotels'],safetyLevel:'Safe'},
+        {id:'dest-23',name:'Dhulikhel',region:'Cultural',description:'A picturesque town with some of the finest Himalayan views from the valley rim. Ancient Newari architecture and a peaceful atmosphere make it a perfect getaway.',priceDomestic:8000,priceInternational:120,rating:4.5,image:'https://images.unsplash.com/photo-1601586962468-0df5e5d82e8e?w=600&q=80',highlights:['Himalayan Views','Newari Heritage','Meditation Retreats','Easy Access'],safetyLevel:'Safe'},
+        {id:'dest-24',name:'Bandipur',region:'Annapurna',description:'A perfectly preserved hilltop Newari town with car-free cobblestone streets, traditional architecture, and spectacular Himalayan backdrop. Often called Nepal\'s best-kept secret.',priceDomestic:12000,priceInternational:180,rating:4.7,image:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',highlights:['Newari Heritage','Tudikhel Meadow','Cave Exploration','Mountain Views'],safetyLevel:'Safe'},
+        {id:'dest-25',name:'Jomsom & Mustang',region:'Mustang',description:'The wind-swept gateway to Mustang, Jomsom sits in the Kali Gandaki gorge — the world\'s deepest gorge. Famous for apple orchards and Thakali cuisine.',priceDomestic:35000,priceInternational:550,rating:4.6,image:'https://images.unsplash.com/photo-1625751394137-1b7c84fe7b17?w=600&q=80',highlights:['Kali Gandaki Gorge','Apple Orchards','Muktinath Nearby','Wind Capital'],safetyLevel:'Safe'},
+        {id:'dest-26',name:'Dolpo Region',region:'Karnali',description:'One of Nepal\'s most remote regions, immortalized in Peter Matthiessen\'s "The Snow Leopard." Ancient Bon monasteries, yak herders, and stunning high-altitude landscapes.',priceDomestic:150000,priceInternational:2500,rating:4.8,image:'https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=600&q=80',highlights:['Snow Leopard Territory','Shey Gompa','Ancient Bon Culture','Remote Wilderness'],safetyLevel:'Moderate'},
+        {id:'dest-27',name:'Three Passes Trek',region:'Everest',description:'The ultimate Everest region experience, crossing three high mountain passes — Renjo La, Cho La, and Kongma La — all above 5,300m. The most demanding and rewarding trek.',priceDomestic:95000,priceInternational:1400,rating:4.8,image:'https://images.unsplash.com/photo-1510797215324-95aa89f43c33?w=600&q=80',highlights:['Three High Passes','Gokyo & EBC','Complete Everest Region','Ultimate Challenge'],safetyLevel:'Moderate'},
+        {id:'dest-28',name:'Mardi Himal Trek',region:'Annapurna',description:'A hidden gem — the newest official trek in the Annapurna region, leading to the base of Mardi Himal (5,587m) through forests and ridgelines. Less crowded, equally stunning.',priceDomestic:30000,priceInternational:450,rating:4.6,image:'https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=600&q=80',highlights:['Hidden Trek','Mardi Himal Views','Forest Trails','Machhapuchhre Views'],safetyLevel:'Safe'},
+        {id:'dest-29',name:'Pikey Peak',region:'Everest',description:'The best budget Everest viewpoint — Sir Edmund Hillary\'s favorite view of Everest. A short, affordable trek from Solu Khumbu offering unmatched panoramas.',priceDomestic:25000,priceInternational:380,rating:4.7,image:'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80',highlights:['Hillary\'s Favorite','Budget Trek','Everest Views','Sherpa Culture'],safetyLevel:'Safe'},
+        {id:'dest-30',name:'Helambu Trek',region:'Langtang',description:'A short, accessible trek near Kathmandu through Sherpa and Tamang villages, apple orchards, and the Helambu highlands. Perfect for first-time trekkers.',priceDomestic:20000,priceInternational:300,rating:4.4,image:'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=600&q=80',highlights:['Near Kathmandu','Family Friendly','Sherpa Villages','Apple Orchards'],safetyLevel:'Safe'},
+        {id:'dest-31',name:'Nar Phu Valley',region:'Annapurna',description:'A hidden restricted area adjacent to the Annapurna Circuit. Pristine, untouched, and rarely visited with dramatic cliff villages and ancient Tibetan culture.',priceDomestic:100000,priceInternational:1800,rating:4.8,image:'https://images.unsplash.com/photo-1580654843061-8c90a9f5a718?w=600&q=80',highlights:['Restricted Area','Tibetan Villages','Unspoiled Nature','Kang La Pass'],safetyLevel:'Moderate'},
+        {id:'dest-32',name:'Kanchenjunga Base Camp',region:'Eastern Nepal',description:'Trek to the base of the world\'s third highest mountain (8,586m). Remote, pristine, and supremely rewarding — one of Nepal\'s great wilderness experiences.',priceDomestic:120000,priceInternational:2000,rating:4.8,image:'https://images.unsplash.com/photo-1573819695186-89698b5a7dc7?w=600&q=80',highlights:['3rd Highest Mountain','Remote Trek','Pristine Wilderness','Limbu Culture'],safetyLevel:'Moderate'},
+        {id:'dest-33',name:'Makalu Base Camp',region:'Eastern Nepal',description:'Trek to the foot of Makalu, the world\'s fifth highest mountain (8,481m). A challenging but immensely rewarding trek through the Makalu-Barun National Park.',priceDomestic:110000,priceInternational:1900,rating:4.7,image:'https://images.unsplash.com/photo-1598994158790-2c7e8e46f157?w=600&q=80',highlights:['5th Highest Mountain','Makalu-Barun Park','Pristine Valleys','Challenging Trek'],safetyLevel:'Moderate'},
+        {id:'dest-34',name:'Patan Durbar Square',region:'Cultural',description:'A UNESCO World Heritage Site with an extraordinary concentration of temples, courtyards, and palaces. The Patan Museum here is considered the finest in South Asia.',priceDomestic:6000,priceInternational:90,rating:4.7,image:'https://images.unsplash.com/photo-1590077428593-a55bb07c4665?w=600&q=80',highlights:['UNESCO Heritage','Patan Museum','Royal Courtyards','Newar Architecture'],safetyLevel:'Safe'},
+        {id:'dest-35',name:'Pashupatinath Temple',region:'Cultural',description:'The most sacred Hindu temple in Nepal, dedicated to Lord Shiva. A living temple complex with ghats along the Bagmati river, ceremonies, and sadhus.',priceDomestic:3000,priceInternational:50,rating:4.6,image:'https://images.unsplash.com/photo-1609944212419-b77a72e9b1b7?w=600&q=80',highlights:['Sacred Hindu Temple','Bagmati Ghats','Evening Aarti','Spiritual Experience'],safetyLevel:'Safe'},
+        {id:'dest-36',name:'Phewa Lake, Pokhara',region:'Annapurna',description:'Nepal\'s second-largest lake, with mirror-like reflections of the Annapurna range and Machhapuchhre (Fishtail Mountain). The perfect spot for peaceful boat rides.',priceDomestic:8000,priceInternational:120,rating:4.8,image:'https://images.unsplash.com/photo-1622818432452-ddb3ef7b5f9b?w=600&q=80',highlights:['Lake Reflections','Boat Rides','Fishtail Mountain','Sunset Views'],safetyLevel:'Safe'},
+        {id:'dest-37',name:'Sarangkot',region:'Annapurna',description:'A hilltop above Pokhara famous for the finest sunrise views over the Annapurna range, and the most popular paragliding launch site in Asia.',priceDomestic:10000,priceInternational:150,rating:4.7,image:'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=600&q=80',highlights:['Paragliding Launch','Sunrise Views','Annapurna Panorama','Easy Hike'],safetyLevel:'Safe'},
+        {id:'dest-38',name:'Davis Falls & Gupteshwor Cave',region:'Annapurna',description:'A dramatic waterfall that disappears into an underground cave system in Pokhara. The connected Gupteshwor Mahadev Cave houses a sacred Shiva shrine.',priceDomestic:3000,priceInternational:45,rating:4.3,image:'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=600&q=80',highlights:['Disappearing Waterfall','Sacred Cave','Shiva Shrine','Interesting Geology'],safetyLevel:'Safe'},
+        {id:'dest-39',name:'International Mountain Museum',region:'Annapurna',description:'The world\'s finest mountain museum in Pokhara, with comprehensive exhibits on the 14 eight-thousanders, famous mountaineers, and Himalayan ecology.',priceDomestic:3000,priceInternational:50,rating:4.5,image:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',highlights:['Mountaineering History','8000m Summit Exhibits','Himalayan Ecology','Pokhara Location'],safetyLevel:'Safe'},
+        {id:'dest-40',name:'Tansen (Palpa)',region:'Cultural',description:'A tranquil hill town in western Nepal with a rich Newari trading heritage. Famous for its dhaka weaving, metalwork, and stunning views of the Himalayas and Terai.',priceDomestic:12000,priceInternational:180,rating:4.5,image:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80',highlights:['Dhaka Weaving','Ranighat Palace','Newari Heritage','Peaceful Atmosphere'],safetyLevel:'Safe'},
+        {id:'dest-41',name:'Janakpur',region:'Terai',description:'The birthplace of Sita and the ancient capital of Videha kingdom. The magnificent Janaki Mandir temple is a must-see, especially during the Vivah Panchami festival.',priceDomestic:15000,priceInternational:220,rating:4.5,image:'https://images.unsplash.com/photo-1597659840993-a68e63e3a6b4?w=600&q=80',highlights:['Janaki Mandir','Birthplace of Sita','Mithila Art','Festival Tourism'],safetyLevel:'Safe'},
+        {id:'dest-42',name:'Ilam Tea Gardens',region:'Eastern Nepal',description:'Nepal\'s tea country — rolling green hills covered in organic tea gardens, often compared to Darjeeling. The scenic drive and peaceful atmosphere are equally charming.',priceDomestic:18000,priceInternational:270,rating:4.5,image:'https://images.unsplash.com/photo-1549366021-9f761d040a4b?w=600&q=80',highlights:['Organic Tea Gardens','Sunrise Views','Peaceful Retreat','Tea Factory Tours'],safetyLevel:'Safe'},
+        {id:'dest-43',name:'Koshi Tappu Wildlife Reserve',region:'Eastern Nepal',description:'A wetland sanctuary in the eastern Terai, home to the last wild water buffaloes in Nepal, over 400 bird species, and the sacred Koshi River.',priceDomestic:20000,priceInternational:300,rating:4.4,image:'https://images.unsplash.com/photo-1612878010854-1250dfc5000a?w=600&q=80',highlights:['Wild Water Buffalo','Bird Watching','Wetland Ecosystem','Koshi River'],safetyLevel:'Safe'},
+        {id:'dest-44',name:'Shivapuri Nagarjun National Park',region:'Cultural',description:'The closest national park to Kathmandu offering beautiful hiking trails, diverse birdlife, and the source of Kathmandu\'s drinking water, just 30 minutes from the city.',priceDomestic:8000,priceInternational:120,rating:4.5,image:'https://images.unsplash.com/photo-1601586962468-0df5e5d82e8e?w=600&q=80',highlights:['Near Kathmandu','Day Hiking','Shivapuri Peak','Baudhanilkantha'],safetyLevel:'Safe'},
+        {id:'dest-45',name:'Chandragiri Hills',region:'Cultural',description:'A scenic hilltop accessible by cable car from Kathmandu, offering panoramic views of the city and Himalayan range. The Bhaleshwor Mahadev temple sits at the summit.',priceDomestic:5000,priceInternational:75,rating:4.4,image:'https://images.unsplash.com/photo-1578927645560-d2a5f9d30a28?w=600&q=80',highlights:['Cable Car Ride','City Panorama','Himalayan Views','Family Friendly'],safetyLevel:'Safe'},
+        {id:'dest-46',name:'Khaptad National Park',region:'Karnali',description:'A remote plateau-based park in far western Nepal with diverse flora, crystal-clear lakes, and significant spiritual sites including the ashram of Khaptad Baba.',priceDomestic:55000,priceInternational:900,rating:4.6,image:'https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=600&q=80',highlights:['Remote Plateau','Sacred Ashram','Diverse Flora','Far Western Nepal'],safetyLevel:'Safe'},
+        {id:'dest-47',name:'Shey Phoksundo National Park',region:'Karnali',description:'Nepal\'s largest national park, home to Phoksundo Lake, snow leopards, Himalayan wolves, and ancient Bon monasteries. A true wilderness experience.',priceDomestic:100000,priceInternational:1800,rating:4.8,image:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',highlights:['Snow Leopard Habitat','Phoksundo Lake','Ancient Monasteries','Remote Wilderness'],safetyLevel:'Moderate'},
+        {id:'dest-48',name:'Rolwaling Valley',region:'Eastern Nepal',description:'A hidden sanctuary bordering Tibet, one of Nepal\'s least-visited trekking regions. The valley is considered sacred and is home to yetis in local legend.',priceDomestic:85000,priceInternational:1600,rating:4.7,image:'https://images.unsplash.com/photo-1573819695186-89698b5a7dc7?w=600&q=80',highlights:['Remote Valley','Tashi Lapcha Pass','Yeti Legend','Tibet Border'],safetyLevel:'Moderate'},
+        {id:'dest-49',name:'Tsum Valley',region:'Manaslu',description:'A hidden Himalayan sanctuary enclosed by peaks, the Tsum Valley preserves a unique form of ancient Tibetan Buddhism found nowhere else in the world.',priceDomestic:90000,priceInternational:1600,rating:4.8,image:'https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=600&q=80',highlights:['Ancient Buddhism','Restricted Area','Milarepa Caves','Untouched Culture'],safetyLevel:'Moderate'},
+        {id:'dest-50',name:'Simikot & Humla',region:'Karnali',description:'The most remote corner of Nepal, gateway to Mount Kailash in Tibet. Ancient trading routes, nomadic herders, and dramatic canyon landscapes await.',priceDomestic:130000,priceInternational:2400,rating:4.8,image:'https://images.unsplash.com/photo-1625751394137-1b7c84fe7b17?w=600&q=80',highlights:['Kailash Gateway','Ultimate Remote','Nomadic Culture','Karnali River'],safetyLevel:'Moderate'},
+      ];
+    }
+  }
+}
+</script>
+</body>
+</html>
